@@ -7,9 +7,7 @@ $mapa = [
     ['L', 'L', 'X', 'L', 'O'],
 ];
 $livres = $ocupados = $bloqueados = 0;
-$primeiraLotada = null;
 foreach ($mapa as $indiceLinha => $fileira) {
-    $temLivre = false;
     echo 'Fileira ' . ($indiceLinha + 1) . ': ';
     foreach ($fileira as $indiceColuna => $estado) {
         echo ($indiceColuna + 1) . "=$estado ";
@@ -19,13 +17,22 @@ foreach ($mapa as $indiceLinha => $fileira) {
         }
         if ($estado === 'L') {
             $livres++;
-            $temLivre = true;
         } else {
             $ocupados++;
         }
     }
     echo PHP_EOL;
-    if (!$temLivre && $primeiraLotada === null) {
+}
+$primeiraLotada = null;
+foreach ($mapa as $indiceLinha => $fileira) {
+    $temLivre = false;
+    foreach ($fileira as $estado) {
+        if ($estado === 'L') {
+            $temLivre = true;
+            break;
+        }
+    }
+    if (!$temLivre) {
         $primeiraLotada = $indiceLinha + 1;
         break;
     }
